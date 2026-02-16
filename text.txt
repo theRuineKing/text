@@ -1,0 +1,62 @@
+##########
+create database shop_db
+################
+use shop_db;
+create table categories(
+category_id int primary key,
+    name text not null,
+    description text
+)
+#################
+use shop_db;
+create table products(
+product_id int primary key auto_increment,
+    name text not null,
+    price float,
+    stock_quantity int default 0,
+    is_active bit default 1,
+    category_id int,
+    foreign key (category_id) references categories(category_id)
+)
+####################
+use shop_db;
+create table customers(
+customer_id int primary key auto_increment,
+    first_name text not null,
+    last_name text not null,
+    email varchar(255) unique,
+    registration_date datetime default current_timestamp
+)
+##############################
+insert into shop_db.categories (name,description) 
+values("Электроника","z"), ("Одежда","z"), ("Книги","z")
+insert into shop_db.products (name,price,stock_quantity,is_active,category_id);
+values("предмет1",100,2,1,1),("предмет1",100,2,1,1),("предмет1",100,2,1,2),("предмет1",100,2,1,2),("предмет1",100,2,1,3),("предмет1",100,2,1,3);
+insert into shop_db.customers (first_name,last_name,email)
+values ("first_name","last_name","email1"),("first_name","last_name","email2"),("first_name","last_name","email3");
+update shop_db.products 
+set price=price*1.1 where category_id=1;
+update shop_db.products 
+set is_active=0 where stock_quantity=0 and product_id>0;
+update shop_db.customers
+set email="asb" where customer_id=1;
+update shop_db.products 
+set stock_quantity = stock_quantity - 2 where product_id = 1;
+update shop_db.products 
+set stock_quantity = stock_quantity - 3  where product_id = 2;
+update shop_db.categories 
+set description = 'abs' where name = 'Книги';
+delete from shop_db.products where product_id = 1;
+delete from shop_db.products where is_active = 0 and product_id>0;
+delete from shop_db.customers where customer_id = 1;
+################
+alter table shop_db.products 
+add column discount_price float null default null;
+alter table shop_db.customers 
+add column phone VARCHAR(20) null default null;
+alter table shop_db.products 
+add column created_at timestamp default current_timestamp;
+alter table shop_db.products 
+change column name product_name VARCHAR(200) NOT NULL;
+alter table shop_db.categories 
+drop column description;
